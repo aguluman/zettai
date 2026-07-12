@@ -1,4 +1,4 @@
-package com.self.fotf.exercises.chapter2.enum
+package com.self.fotf.exercises.chapter2.enums
 
 enum class ToDoStatus {
     Todo,

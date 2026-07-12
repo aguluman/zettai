@@ -4,6 +4,7 @@ import com.self.fotf.exercises.chapter2.model.ListName
 import com.self.fotf.exercises.chapter2.model.ToDoItem
 import com.self.fotf.exercises.chapter2.model.ToDoList
 import com.self.fotf.exercises.chapter2.model.User
+import com.self.fotf.exercises.chapter2.service.Zettai
 import org.http4k.core.HttpHandler
 import org.http4k.server.Jetty
 import org.http4k.server.asServer

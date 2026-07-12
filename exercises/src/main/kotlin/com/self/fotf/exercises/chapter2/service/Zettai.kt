@@ -1,5 +1,6 @@
-package com.self.fotf.exercises.chapter2
+package com.self.fotf.exercises.chapter2.service
 
+import com.self.fotf.exercises.chapter2.interfaces.ZettaiHub
 import com.self.fotf.exercises.chapter2.model.HtmlPage
 import com.self.fotf.exercises.chapter2.model.ListName
 import com.self.fotf.exercises.chapter2.model.ToDoItem
@@ -14,8 +15,7 @@ import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 
-
-data class Zettai(val lists: Map<User, List<ToDoList>>) : HttpHandler {
+data class Zettai(val hub: ZettaiHub) : HttpHandler {
     val routes = routes(
         "/todo/{user}/{list}" bind Method.GET to ::showList
     )
@@ -36,8 +36,7 @@ data class Zettai(val lists: Map<User, List<ToDoList>>) : HttpHandler {
     }
 
     fun fetchListContent(listId: Pair<User, ListName>): ToDoList =
-        lists[listId.first]
-            ?.firstOrNull { it.listName == listId.second }
+        hub.getList(listId.first, listId.second)
             ?: error("List unknown")
 
     fun renderHtml(todoList: ToDoList): HtmlPage =
@@ -60,6 +59,6 @@ data class Zettai(val lists: Map<User, List<ToDoList>>) : HttpHandler {
         }
 
     fun createResponse(html: HtmlPage): Response =
-        Response(Status.OK).body(html.raw)
+        Response.Companion(Status.OK).body(html.raw)
 
 }
