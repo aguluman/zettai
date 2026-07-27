@@ -1,8 +1,9 @@
-package com.self.fotf.exercises.chapter2
+package com.self.fotf.exercises.chapter2.stories
 
-import com.self.fotf.exercises.chapter2.classes.DomainOnlyActions
-import com.self.fotf.exercises.chapter2.classes.HttpActions
-import com.self.fotf.exercises.chapter2.interfaces.ZettaiActions
+import com.self.fotf.exercises.chapter2.actors.ToDoListOwner
+import com.self.fotf.exercises.chapter2.actions.DomainOnlyActions
+import com.self.fotf.exercises.chapter2.actions.HttpActions
+import com.self.fotf.exercises.chapter2.actions.ZettaiActions
 import com.ubertob.pesticide.core.DDT
 import com.ubertob.pesticide.core.DomainDrivenTest
 
@@ -43,11 +44,11 @@ class SeeAToDoListDDT : ZettaiDDT(allActions()) {
     @DDT
     fun `Only owners can see their lists`() = ddtScenario {
         setUp {
-            tom.`starts with a list`(shoppingListName, shoppingItems)
-            adam.`starts with a list`(gardenListName, gardenItems)
+            frank.`starts with a list`(shoppingListName, shoppingItems)
+            bob.`starts with a list`(gardenListName, gardenItems)
         }.thenPlay(
-            tom.`cannot see #listname`(gardenListName),
-            adam.`cannot see #listname`(shoppingListName)
+            frank.`cannot see #listname`(gardenListName),
+            bob.`cannot see #listname`(shoppingListName)
         )
     }
 }

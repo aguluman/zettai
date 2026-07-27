@@ -1,33 +1,29 @@
 package com.self.fotf.exercises.chapter2
 
-import com.self.fotf.exercises.chapter2.interfaces.Action
 import com.self.fotf.exercises.chapter2.model.ListName
 import com.self.fotf.exercises.chapter2.model.ToDoItem
 import com.self.fotf.exercises.chapter2.model.ToDoList
+import com.self.fotf.exercises.chapter2.interfaces.Actions
 import org.http4k.core.HttpHandler
 import org.http4k.core.Method
 import org.http4k.core.Request
 import org.http4k.core.Status
 import org.junit.jupiter.api.fail
 
-typealias Step = Action.() -> Unit
+typealias Step = Actions.() -> Unit
 
-class ApplicationForAT(val client: HttpHandler, val server: AutoCloseable) : Action {
+
+class ApplicationForAT(val client: HttpHandler, val server: AutoCloseable) :
+    Actions {
 
     override fun getToDoList(user: String, listName: String): ToDoList {
-        val request = Request(Method.GET, "/todo/$user/$listName")
-        val response = client(request)
+
+        val response = client(Request(Method.GET, "/todo/$user/$listName"))
 
         return if (response.status == Status.OK)
             parseResponse(response.bodyString())
         else
             fail(response.toMessage())
-    }
-
-    fun runScenario(vararg steps: Step) {
-        server.use {
-            steps.onEach { step -> step(this) }
-        }
     }
 
     private fun parseResponse(html: String): ToDoList {
@@ -47,5 +43,11 @@ class ApplicationForAT(val client: HttpHandler, val server: AutoCloseable) : Act
 
     private fun extractItemDesc(matchResult: MatchResult): String =
         matchResult.value.substringAfter("<td>").dropLast(1)
+
+    fun runScenario(vararg steps: Step) {
+        server.use {
+            steps.onEach { it(this) }
+        }
+    }
 
 }

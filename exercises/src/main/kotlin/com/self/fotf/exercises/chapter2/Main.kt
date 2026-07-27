@@ -1,21 +1,36 @@
 package com.self.fotf.exercises.chapter2
 
-import com.self.fotf.exercises.chapter2.model.ListName
-import com.self.fotf.exercises.chapter2.model.ToDoItem
-import com.self.fotf.exercises.chapter2.model.ToDoList
-import com.self.fotf.exercises.chapter2.model.User
+import com.self.fotf.exercises.chapter2.enums.ToDoStatus.*
+import com.self.fotf.exercises.chapter2.model.*
+import com.self.fotf.exercises.chapter2.service.ToDoListHub
 import com.self.fotf.exercises.chapter2.service.Zettai
-import org.http4k.core.HttpHandler
 import org.http4k.server.Jetty
 import org.http4k.server.asServer
+import java.time.LocalDate
+
 
 fun main() {
-    val items = listOf("write chapter", "insert code", "draw diagrams")
-    val toDoList = ToDoList(ListName("book"), items.map(::ToDoItem))
-    val lists = mapOf(User("chukwuma") to listOf(toDoList))
+    val fetcher = ToDoListFetcherFromMap(storeWithExampleData())
+    val hub = ToDoListHub(fetcher)
 
-    val app: HttpHandler = Zettai(lists)
-    app.asServer(Jetty(8080)).start()
+    Zettai(hub).asServer(Jetty(8080)).start()
 
     println("Server started at http://localhost:8080/todo/chukwuma/book")
+}
+
+fun storeWithExampleData(): ToDoListStore = mutableMapOf(
+    User("uberto") to
+            mutableMapOf(exampleToDoList().listName to exampleToDoList())
+)
+
+private fun exampleToDoList(): ToDoList {
+    return ToDoList(
+        listName = ListName.fromTrusted("book"),
+        items = listOf(
+            ToDoItem("prepare the diagram", LocalDate.now().plusDays(1), Done),
+            ToDoItem("rewrite explanations", LocalDate.now().plusDays(2), InProgress),
+            ToDoItem("finish the chapter"),
+            ToDoItem("draft next chapter")
+        )
+    )
 }

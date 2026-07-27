@@ -11,16 +11,35 @@ import org.http4k.core.Method
 import org.http4k.core.Request
 import org.http4k.core.Response
 import org.http4k.core.Status
+import org.http4k.core.body.form
 import org.http4k.routing.bind
 import org.http4k.routing.path
 import org.http4k.routing.routes
 
 data class Zettai(val hub: ZettaiHub) : HttpHandler {
     val routes = routes(
-        "/todo/{user}/{list}" bind Method.GET to ::showList
+        "/todo/{user}/{list}" bind Method.GET to ::showList,//change the function to getToDoList
+        "/todo/{user}/{list}" bind Method.GET to ::addNewItem
     )
 
     override fun invoke(req: Request): Response = routes(req)
+
+    private fun addNewItem(request: Request): Response {
+        val user = request.path("user")
+            ?.let(::User)
+            ?: return Response(Status.BAD_REQUEST)
+        val listName = request.path("listname")
+            ?.let(::ListName)
+            ?: return Response(Status.BAD_REQUEST)
+        val item = request.form("itemname")
+            ?.let { ToDoItem(it) }
+            ?: return Response(Status.BAD_REQUEST)
+
+        return hub.addItemToList(user, listName, item)
+            ?.let{ Response(Status.SEE_OTHER)
+                .header("Location", "/todo/${user.name}/${listName.name}") }
+            ?: Response(Status.NOT_FOUND)
+    }
 
     private fun showList(request: Request): Response =
         request.let(::extractListData)
