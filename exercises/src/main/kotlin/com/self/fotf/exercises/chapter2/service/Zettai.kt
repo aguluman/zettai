@@ -1,16 +1,8 @@
 package com.self.fotf.exercises.chapter2.service
 
 import com.self.fotf.exercises.chapter2.interfaces.ZettaiHub
-import com.self.fotf.exercises.chapter2.model.HtmlPage
-import com.self.fotf.exercises.chapter2.model.ListName
-import com.self.fotf.exercises.chapter2.model.ToDoItem
-import com.self.fotf.exercises.chapter2.model.ToDoList
-import com.self.fotf.exercises.chapter2.model.User
-import org.http4k.core.HttpHandler
-import org.http4k.core.Method
-import org.http4k.core.Request
-import org.http4k.core.Response
-import org.http4k.core.Status
+import com.self.fotf.exercises.chapter2.model.*
+import org.http4k.core.*
 import org.http4k.core.body.form
 import org.http4k.routing.bind
 import org.http4k.routing.path
@@ -36,8 +28,10 @@ data class Zettai(val hub: ZettaiHub) : HttpHandler {
             ?: return Response(Status.BAD_REQUEST)
 
         return hub.addItemToList(user, listName, item)
-            ?.let{ Response(Status.SEE_OTHER)
-                .header("Location", "/todo/${user.name}/${listName.name}") }
+            ?.let {
+                Response(Status.SEE_OTHER)
+                    .header("Location", "/todo/${user.name}/${listName.name}")
+            }
             ?: Response(Status.NOT_FOUND)
     }
 

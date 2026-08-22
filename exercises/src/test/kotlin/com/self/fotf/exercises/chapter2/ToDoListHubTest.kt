@@ -3,8 +3,8 @@ package com.self.fotf.exercises.chapter2
 import com.self.fotf.exercises.chapter2.helpers.randomToDoList
 import com.self.fotf.exercises.chapter2.helpers.randomUser
 import com.self.fotf.exercises.chapter2.model.ToDoListFetcherFromMap
-import com.self.fotf.exercises.chapter2.service.ToDoListHub
 import com.self.fotf.exercises.chapter2.model.ToDoListStore
+import com.self.fotf.exercises.chapter2.service.ToDoListHub
 import org.junit.jupiter.api.Test
 import strikt.api.expectThat
 import strikt.assertions.isEqualTo

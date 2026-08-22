@@ -1,11 +1,7 @@
 package com.self.fotf.exercises.chapter2.helpers
 
 import com.self.fotf.exercises.chapter2.enums.ToDoStatus
-import com.self.fotf.exercises.chapter2.model.ListName
-import com.self.fotf.exercises.chapter2.model.ToDoItem
-import com.self.fotf.exercises.chapter2.model.ToDoList
-import com.self.fotf.exercises.chapter2.model.ToDoListStore
-import com.self.fotf.exercises.chapter2.model.User
+import com.self.fotf.exercises.chapter2.model.*
 import java.util.Locale.getDefault
 import kotlin.random.Random.Default.nextInt
 
@@ -16,14 +12,16 @@ fun usersGenerator(): Sequence<User> = generateSequence {
     randomUser()
 }
 
-fun randomUser() = User.fromTrusted(randomString(
-    lowercase,
-    3,
-    6).replaceFirstChar {
-    if (it.isLowerCase()) it.titlecase(
-        getDefault()
-    ) else it.toString()
-})
+fun randomUser() = User.fromTrusted(
+    randomString(
+        lowercase,
+        3,
+        6
+    ).replaceFirstChar {
+        if (it.isLowerCase()) it.titlecase(
+            getDefault()
+        ) else it.toString()
+    })
 
 fun itemsGenerator(): Sequence<ToDoItem> = generateSequence {
     randomItem()
@@ -32,9 +30,11 @@ fun itemsGenerator(): Sequence<ToDoItem> = generateSequence {
 fun randomItem() = ToDoItem(
     randomString(
         lowercase + digits,
-        5, 20),
+        5, 20
+    ),
     null,
-    ToDoStatus.Todo)
+    ToDoStatus.Todo
+)
 
 
 fun toDoListsGenerator(): Sequence<ToDoList> = generateSequence {
@@ -51,4 +51,6 @@ fun randomListName(): ListName = ListName.fromTrusted(
     randomString(
         lowercase,
         3,
-        6))
+        6
+    )
+)

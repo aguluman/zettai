@@ -1,11 +1,7 @@
 package com.self.fotf.exercises.chapter2.actions
 
 import com.self.fotf.exercises.chapter2.actors.ToDoListOwner
-import com.self.fotf.exercises.chapter2.model.ListName
-import com.self.fotf.exercises.chapter2.model.ToDoItem
-import com.self.fotf.exercises.chapter2.model.ToDoList
-import com.self.fotf.exercises.chapter2.model.ToDoListFetcherFromMap
-import com.self.fotf.exercises.chapter2.model.User
+import com.self.fotf.exercises.chapter2.model.*
 import com.self.fotf.exercises.chapter2.service.ToDoListHub
 import com.self.fotf.exercises.chapter2.service.Zettai
 import com.ubertob.pesticide.core.DdtProtocol

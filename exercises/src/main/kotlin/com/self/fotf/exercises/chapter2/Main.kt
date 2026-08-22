@@ -1,6 +1,7 @@
 package com.self.fotf.exercises.chapter2
 
-import com.self.fotf.exercises.chapter2.enums.ToDoStatus.*
+import com.self.fotf.exercises.chapter2.enums.ToDoStatus.Done
+import com.self.fotf.exercises.chapter2.enums.ToDoStatus.InProgress
 import com.self.fotf.exercises.chapter2.model.*
 import com.self.fotf.exercises.chapter2.service.ToDoListHub
 import com.self.fotf.exercises.chapter2.service.Zettai

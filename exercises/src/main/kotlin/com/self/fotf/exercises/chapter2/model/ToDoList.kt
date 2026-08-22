@@ -7,6 +7,6 @@ data class ToDoList(
     companion object {
         fun build(
             listName: String, items: List<String>
-        ): ToDoList = ToDoList(ListName.fromUntrustedOrThrow(listName), items.map() { ToDoItem(it) })
+        ): ToDoList = ToDoList(ListName.fromUntrustedOrThrow(listName), items.map { ToDoItem(it) })
     }
 }

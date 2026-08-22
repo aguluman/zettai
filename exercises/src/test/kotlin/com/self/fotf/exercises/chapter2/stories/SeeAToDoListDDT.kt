@@ -1,9 +1,9 @@
 package com.self.fotf.exercises.chapter2.stories
 
-import com.self.fotf.exercises.chapter2.actors.ToDoListOwner
 import com.self.fotf.exercises.chapter2.actions.DomainOnlyActions
 import com.self.fotf.exercises.chapter2.actions.HttpActions
 import com.self.fotf.exercises.chapter2.actions.ZettaiActions
+import com.self.fotf.exercises.chapter2.actors.ToDoListOwner
 import com.ubertob.pesticide.core.DDT
 import com.ubertob.pesticide.core.DomainDrivenTest
 

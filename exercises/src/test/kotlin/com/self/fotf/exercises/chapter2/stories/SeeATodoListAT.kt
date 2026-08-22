@@ -1,10 +1,6 @@
 package com.self.fotf.exercises.chapter2.stories
 
-import com.self.fotf.exercises.chapter2.model.HtmlPage
-import com.self.fotf.exercises.chapter2.model.ListName
-import com.self.fotf.exercises.chapter2.model.ToDoItem
-import com.self.fotf.exercises.chapter2.model.ToDoList
-import com.self.fotf.exercises.chapter2.model.User
+import com.self.fotf.exercises.chapter2.model.*
 import org.http4k.client.JettyClient
 import org.http4k.core.*
 import org.http4k.filter.ClientFilters

@@ -1,9 +1,9 @@
 package com.self.fotf.exercises.chapter2
 
+import com.self.fotf.exercises.chapter2.interfaces.Actions
 import com.self.fotf.exercises.chapter2.model.ListName
 import com.self.fotf.exercises.chapter2.model.ToDoItem
 import com.self.fotf.exercises.chapter2.model.ToDoList
-import com.self.fotf.exercises.chapter2.interfaces.Actions
 import org.http4k.core.HttpHandler
 import org.http4k.core.Method
 import org.http4k.core.Request
