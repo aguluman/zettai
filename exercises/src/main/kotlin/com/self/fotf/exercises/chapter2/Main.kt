@@ -16,7 +16,6 @@ fun main() {
 
     Zettai(hub).asServer(Jetty(8080)).start()
 
-    println("Server started at http://localhost:8080/todo/chukwuma/book")
 }
 
 fun storeWithExampleData(): ToDoListStore = mutableMapOf(

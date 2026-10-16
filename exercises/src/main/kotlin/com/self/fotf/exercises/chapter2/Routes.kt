@@ -11,10 +11,10 @@ fun routes(
     d: HttpHandler
 ): HttpHandler = { request ->
     when ("${request.method} ${request.uri.path}") {
-        "POST /data" -> c(request)
-        "READ /data" -> r(request)
+        "POST /data"   -> c(request)
+        "READ /data"   -> r(request)
         "UPDATE /data" -> u(request)
         "DELETE /data" -> d(request)
-        else -> Response(Status.NOT_FOUND)
+        else           -> Response(Status.NOT_FOUND)
     }
 }
